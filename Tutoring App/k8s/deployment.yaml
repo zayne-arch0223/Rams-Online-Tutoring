@@ -1,0 +1,46 @@
+# k8s/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tutoring-app
+spec: 
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tutoring
+  template:
+    metadata:
+      labels:
+        app: tutoring
+    spec:
+      containers:
+      - name: api
+        image: tutoring-app:latest
+        ports:
+        - containerPort: 3000 
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: url
+              resources:
+              requests:
+                memory: "256Mi"
+                cpu: "250m"
+              limits:
+                memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tutoring-service
+spec:
+ selector:
+   app: tutoring
+ports:
+- port: 80
+  targetPort: 3000
+type: LoadBalancer
