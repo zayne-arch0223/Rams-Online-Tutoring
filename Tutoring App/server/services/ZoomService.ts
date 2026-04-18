@@ -21,11 +21,11 @@ export class ZoomService {
     const response = await axios.post('https://zoom.us/oauth/token', null, {
       params: {
         grant_type: 'account_credentials',
-        account_id: process.env.ZOOM_ACCOUNT_ID,
+        account_id: process.env.Vw2rLGcnQf2hdiyx5wBsCQ,
       },
       auth: {
-        username: process.env.ZOOM_CLIENT_ID!,
-        password: process.env.ZOOM_CLIENT_SECRET!,
+        username: process.env.6mhi7nYRHS8N7tLGqT4lg!,
+        password: process.RD8tvJ4s47mH2S79aTaeclARPWopicb5!,
       },
     });
 
