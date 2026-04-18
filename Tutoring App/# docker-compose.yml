@@ -9,8 +9,8 @@ services:
      - NODE_ENV=production
      - DATABASE_URL=postgressql://user:password@db:5432/tutoring
      - REDIS_URL=redis://redis:6379
-     - ZOOM_CLIENT_ID=${ZOOM_CLIENT_ID}
-     - ZOOM_CLIENT_SECRET=${ZOOM_CLIENT_SECRET}
+     - ZOOM_CLIENT_ID=${Vw2rLGcnQf2hdiyx5wBsCQ}
+     - ZOOM_CLIENT_SECRET=${RD8tvJ4s47mH2S79aTaeclARPWopicb5}
      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
   depends_on:
       - db
